@@ -345,31 +345,271 @@ function App() {
           <CardHeader>
             <CardTitle>Tracking Configuration</CardTitle>
           </CardHeader>
-          <CardContent className="settings-grid">
-            <div className="setting-item">
-              <Label>Motion Threshold: {config.motion_threshold}px</Label>
-              <Slider
-                value={[config.motion_threshold]}
-                onValueChange={([val]) => setConfig({...config, motion_threshold: val})}
-                min={1}
-                max={20}
-                step={0.5}
-                data-testid="motion-threshold-slider"
-              />
+          <CardContent className="settings-content">
+            {/* Camera URL Section */}
+            <div className="settings-section">
+              <h3 className="section-title">Camera Settings</h3>
+              <div className="setting-item">
+                <Label>Camera URL</Label>
+                <input
+                  type="text"
+                  value={config.camera_url}
+                  onChange={(e) => setConfig({...config, camera_url: e.target.value})}
+                  className="url-input"
+                  placeholder="http://192.168.29.42:8080/video"
+                  data-testid="camera-url-input"
+                />
+                <p className="setting-hint">Enter your IP camera stream URL</p>
+              </div>
             </div>
-            <div className="setting-item">
-              <Label>Max Path Length: {config.max_path_length}</Label>
-              <Slider
-                value={[config.max_path_length]}
-                onValueChange={([val]) => setConfig({...config, max_path_length: val})}
-                min={100}
-                max={2000}
-                step={50}
-                data-testid="path-length-slider"
-              />
+
+            {/* Blue Circle HSV Section */}
+            <div className="settings-section">
+              <h3 className="section-title blue-section">Blue Circle (First Pendulum)</h3>
+              
+              <div className="hsv-grid">
+                <div className="setting-item">
+                  <Label>Hue Min: {config.blue_hsv_lower[0]}</Label>
+                  <Slider
+                    value={[config.blue_hsv_lower[0]]}
+                    onValueChange={([val]) => {
+                      const newLower = [...config.blue_hsv_lower];
+                      newLower[0] = val;
+                      setConfig({...config, blue_hsv_lower: newLower});
+                    }}
+                    min={0}
+                    max={179}
+                    step={1}
+                    data-testid="blue-hue-min-slider"
+                  />
+                </div>
+                
+                <div className="setting-item">
+                  <Label>Hue Max: {config.blue_hsv_upper[0]}</Label>
+                  <Slider
+                    value={[config.blue_hsv_upper[0]]}
+                    onValueChange={([val]) => {
+                      const newUpper = [...config.blue_hsv_upper];
+                      newUpper[0] = val;
+                      setConfig({...config, blue_hsv_upper: newUpper});
+                    }}
+                    min={0}
+                    max={179}
+                    step={1}
+                    data-testid="blue-hue-max-slider"
+                  />
+                </div>
+
+                <div className="setting-item">
+                  <Label>Saturation Min: {config.blue_hsv_lower[1]}</Label>
+                  <Slider
+                    value={[config.blue_hsv_lower[1]]}
+                    onValueChange={([val]) => {
+                      const newLower = [...config.blue_hsv_lower];
+                      newLower[1] = val;
+                      setConfig({...config, blue_hsv_lower: newLower});
+                    }}
+                    min={0}
+                    max={255}
+                    step={5}
+                    data-testid="blue-sat-min-slider"
+                  />
+                </div>
+
+                <div className="setting-item">
+                  <Label>Saturation Max: {config.blue_hsv_upper[1]}</Label>
+                  <Slider
+                    value={[config.blue_hsv_upper[1]]}
+                    onValueChange={([val]) => {
+                      const newUpper = [...config.blue_hsv_upper];
+                      newUpper[1] = val;
+                      setConfig({...config, blue_hsv_upper: newUpper});
+                    }}
+                    min={0}
+                    max={255}
+                    step={5}
+                    data-testid="blue-sat-max-slider"
+                  />
+                </div>
+
+                <div className="setting-item">
+                  <Label>Value Min: {config.blue_hsv_lower[2]}</Label>
+                  <Slider
+                    value={[config.blue_hsv_lower[2]]}
+                    onValueChange={([val]) => {
+                      const newLower = [...config.blue_hsv_lower];
+                      newLower[2] = val;
+                      setConfig({...config, blue_hsv_lower: newLower});
+                    }}
+                    min={0}
+                    max={255}
+                    step={5}
+                    data-testid="blue-val-min-slider"
+                  />
+                </div>
+
+                <div className="setting-item">
+                  <Label>Value Max: {config.blue_hsv_upper[2]}</Label>
+                  <Slider
+                    value={[config.blue_hsv_upper[2]]}
+                    onValueChange={([val]) => {
+                      const newUpper = [...config.blue_hsv_upper];
+                      newUpper[2] = val;
+                      setConfig({...config, blue_hsv_upper: newUpper});
+                    }}
+                    min={0}
+                    max={255}
+                    step={5}
+                    data-testid="blue-val-max-slider"
+                  />
+                </div>
+              </div>
+              
+              <p className="setting-hint">Current: [{config.blue_hsv_lower.join(', ')}] to [{config.blue_hsv_upper.join(', ')}]</p>
             </div>
-            <Button onClick={updateConfig} className="mt-4" data-testid="apply-config-button">
-              Apply Configuration
+
+            {/* Green Circle HSV Section */}
+            <div className="settings-section">
+              <h3 className="section-title green-section">Green Circle (Second Pendulum)</h3>
+              
+              <div className="hsv-grid">
+                <div className="setting-item">
+                  <Label>Hue Min: {config.green_hsv_lower[0]}</Label>
+                  <Slider
+                    value={[config.green_hsv_lower[0]]}
+                    onValueChange={([val]) => {
+                      const newLower = [...config.green_hsv_lower];
+                      newLower[0] = val;
+                      setConfig({...config, green_hsv_lower: newLower});
+                    }}
+                    min={0}
+                    max={179}
+                    step={1}
+                    data-testid="green-hue-min-slider"
+                  />
+                </div>
+                
+                <div className="setting-item">
+                  <Label>Hue Max: {config.green_hsv_upper[0]}</Label>
+                  <Slider
+                    value={[config.green_hsv_upper[0]]}
+                    onValueChange={([val]) => {
+                      const newUpper = [...config.green_hsv_upper];
+                      newUpper[0] = val;
+                      setConfig({...config, green_hsv_upper: newUpper});
+                    }}
+                    min={0}
+                    max={179}
+                    step={1}
+                    data-testid="green-hue-max-slider"
+                  />
+                </div>
+
+                <div className="setting-item">
+                  <Label>Saturation Min: {config.green_hsv_lower[1]}</Label>
+                  <Slider
+                    value={[config.green_hsv_lower[1]]}
+                    onValueChange={([val]) => {
+                      const newLower = [...config.green_hsv_lower];
+                      newLower[1] = val;
+                      setConfig({...config, green_hsv_lower: newLower});
+                    }}
+                    min={0}
+                    max={255}
+                    step={5}
+                    data-testid="green-sat-min-slider"
+                  />
+                </div>
+
+                <div className="setting-item">
+                  <Label>Saturation Max: {config.green_hsv_upper[1]}</Label>
+                  <Slider
+                    value={[config.green_hsv_upper[1]]}
+                    onValueChange={([val]) => {
+                      const newUpper = [...config.green_hsv_upper];
+                      newUpper[1] = val;
+                      setConfig({...config, green_hsv_upper: newUpper});
+                    }}
+                    min={0}
+                    max={255}
+                    step={5}
+                    data-testid="green-sat-max-slider"
+                  />
+                </div>
+
+                <div className="setting-item">
+                  <Label>Value Min: {config.green_hsv_lower[2]}</Label>
+                  <Slider
+                    value={[config.green_hsv_lower[2]]}
+                    onValueChange={([val]) => {
+                      const newLower = [...config.green_hsv_lower];
+                      newLower[2] = val;
+                      setConfig({...config, green_hsv_lower: newLower});
+                    }}
+                    min={0}
+                    max={255}
+                    step={5}
+                    data-testid="green-val-min-slider"
+                  />
+                </div>
+
+                <div className="setting-item">
+                  <Label>Value Max: {config.green_hsv_upper[2]}</Label>
+                  <Slider
+                    value={[config.green_hsv_upper[2]]}
+                    onValueChange={([val]) => {
+                      const newUpper = [...config.green_hsv_upper];
+                      newUpper[2] = val;
+                      setConfig({...config, green_hsv_upper: newUpper});
+                    }}
+                    min={0}
+                    max={255}
+                    step={5}
+                    data-testid="green-val-max-slider"
+                  />
+                </div>
+              </div>
+              
+              <p className="setting-hint">Current: [{config.green_hsv_lower.join(', ')}] to [{config.green_hsv_upper.join(', ')}]</p>
+            </div>
+
+            {/* Motion & Path Settings */}
+            <div className="settings-section">
+              <h3 className="section-title">Motion & Path Settings</h3>
+              
+              <div className="settings-grid">
+                <div className="setting-item">
+                  <Label>Motion Threshold: {config.motion_threshold}px</Label>
+                  <Slider
+                    value={[config.motion_threshold]}
+                    onValueChange={([val]) => setConfig({...config, motion_threshold: val})}
+                    min={1}
+                    max={20}
+                    step={0.5}
+                    data-testid="motion-threshold-slider"
+                  />
+                </div>
+                
+                <div className="setting-item">
+                  <Label>Max Path Length: {config.max_path_length}</Label>
+                  <Slider
+                    value={[config.max_path_length]}
+                    onValueChange={([val]) => setConfig({...config, max_path_length: val})}
+                    min={100}
+                    max={2000}
+                    step={50}
+                    data-testid="path-length-slider"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <Button 
+              onClick={updateConfig} 
+              className="apply-config-btn" 
+              data-testid="apply-config-button"
+            >
+              Apply Configuration & Reconnect
             </Button>
           </CardContent>
         </Card>
