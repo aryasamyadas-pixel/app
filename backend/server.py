@@ -239,19 +239,31 @@ async def websocket_endpoint(websocket: WebSocket):
     """WebSocket endpoint for real-time tracking data"""
     await websocket.accept()
     
-    camera_url = "http://192.168.29.42:8080/video"
+    camera_url = config.camera_url
     cap = None
+    last_config_check = time.time()
     
     try:
         while True:
             try:
+                # Check if camera URL changed every 2 seconds
+                current_time = time.time()
+                if current_time - last_config_check > 2:
+                    if camera_url != config.camera_url:
+                        logging.info(f"Camera URL changed from {camera_url} to {config.camera_url}")
+                        camera_url = config.camera_url
+                        if cap:
+                            cap.release()
+                        cap = None
+                    last_config_check = current_time
+                
                 # Try to connect/reconnect to camera
                 if cap is None or not cap.isOpened():
                     cap = cv2.VideoCapture(camera_url)
                     if not cap.isOpened():
                         await websocket.send_json({
                             'type': 'error',
-                            'message': 'Cannot connect to camera. Retrying...'
+                            'message': f'Cannot connect to camera at {camera_url}. Retrying...'
                         })
                         await asyncio.sleep(2)
                         continue
