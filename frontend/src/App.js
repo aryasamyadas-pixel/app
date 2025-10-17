@@ -234,13 +234,31 @@ function App() {
   const updateConfig = async () => {
     try {
       await axios.post(`${API}/config`, config);
-      toast.success("Configuration updated");
+      toast.success("Configuration updated - reconnecting...");
+      
+      // If camera URL changed, reconnect
+      if (isConnected) {
+        handlePause();
+        setTimeout(() => {
+          handleStart();
+        }, 1000);
+      }
     } catch (error) {
       toast.error("Failed to update configuration");
     }
   };
   
+  const loadConfig = async () => {
+    try {
+      const response = await axios.get(`${API}/config`);
+      setConfig(response.data);
+    } catch (error) {
+      console.error("Failed to load config:", error);
+    }
+  };
+  
   useEffect(() => {
+    loadConfig();
     return () => {
       if (wsRef.current) {
         wsRef.current.close();
