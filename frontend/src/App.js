@@ -31,6 +31,7 @@ function App() {
   
   // Configuration state
   const [config, setConfig] = useState({
+    camera_url: "http://192.168.29.42:8080/video",
     motion_threshold: 5.0,
     smoothing_window: 5,
     max_path_length: 500,
