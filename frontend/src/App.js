@@ -367,6 +367,58 @@ function App() {
             <div className="settings-section">
               <h3 className="section-title blue-section">Blue Circle (First Pendulum)</h3>
               
+              {/* Preset Buttons */}
+              <div className="preset-buttons">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setConfig({
+                    ...config,
+                    blue_hsv_lower: [100, 150, 100],
+                    blue_hsv_upper: [130, 255, 255]
+                  })}
+                  data-testid="blue-bright-preset"
+                >
+                  Bright Blue
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setConfig({
+                    ...config,
+                    blue_hsv_lower: [100, 100, 50],
+                    blue_hsv_upper: [130, 255, 200]
+                  })}
+                  data-testid="blue-dark-preset"
+                >
+                  Dark Blue
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setConfig({
+                    ...config,
+                    blue_hsv_lower: [20, 100, 100],
+                    blue_hsv_upper: [30, 255, 255]
+                  })}
+                  data-testid="yellow-preset"
+                >
+                  Yellow
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setConfig({
+                    ...config,
+                    blue_hsv_lower: [0, 100, 100],
+                    blue_hsv_upper: [10, 255, 255]
+                  })}
+                  data-testid="red-preset"
+                >
+                  Red
+                </Button>
+              </div>
+              
               <div className="hsv-grid">
                 <div className="setting-item">
                   <Label>Hue Min: {config.blue_hsv_lower[0]}</Label>
