@@ -664,15 +664,19 @@ function App() {
           <CardContent className="info-content">
             <div className="info-item">
               <span className="info-label">Camera URL:</span>
-              <span className="info-value">http://192.168.29.42:8080/video</span>
+              <span className="info-value">{config.camera_url}</span>
             </div>
             <div className="info-item">
               <span className="info-label">Blue Circle HSV:</span>
-              <span className="info-value">H:100-130, S:100-255, V:100-255</span>
+              <span className="info-value">
+                [{config.blue_hsv_lower.join(', ')}] to [{config.blue_hsv_upper.join(', ')}]
+              </span>
             </div>
             <div className="info-item">
               <span className="info-label">Green Circle HSV:</span>
-              <span className="info-value">H:40-80, S:50-255, V:50-255</span>
+              <span className="info-value">
+                [{config.green_hsv_lower.join(', ')}] to [{config.green_hsv_upper.join(', ')}]
+              </span>
             </div>
           </CardContent>
         </Card>
