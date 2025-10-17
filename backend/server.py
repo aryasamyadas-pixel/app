@@ -46,6 +46,9 @@ class StatusCheckCreate(BaseModel):
     client_name: str
 
 class PendulumConfig(BaseModel):
+    # Camera configuration
+    camera_url: str = "http://192.168.29.42:8080/video"
+    
     # HSV ranges for blue circle (first pendulum)
     blue_hsv_lower: List[int] = [100, 100, 100]
     blue_hsv_upper: List[int] = [130, 255, 255]
